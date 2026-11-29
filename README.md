@@ -47,7 +47,7 @@ MVP 이후에는 Labs 소개와 실행 진입점을 추가합니다.
 확정한 MVP 방향:
 
 - 앱 형태와 지원 플랫폼: Android 전용 모바일 앱, Android 8.0 이상
-- 콘텐츠: Public 웹 빌드의 정적 JSON으로 가져옴. 필요한 웹 저장소 변경도 함께 진행
+- 콘텐츠: msalt.net 웹 빌드의 정적 JSON(`https://msalt.net/app/v1/manifest.json`, 계약은 msaltnet 저장소 `docs/app-feed-contract.md`)으로 가져옴. AX Notes는 ax.msalt.net에서 msalt.net으로 옮겼고, 예전 `ax.msalt.net/notes/…` 글 주소는 msalt.net으로 넘어감
 - 메모: 글 연결 메모만 제공
 - 저장과 계정: 기기 내부 저장, 계정 없음, 백업 없음
 - 알림: 스케줄러 수준의 나중에 읽기 알림, 지연 허용

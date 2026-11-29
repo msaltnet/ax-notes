@@ -35,7 +35,8 @@ internal fun NotesScreen(
                 Spacer(Modifier.height(AxSpacing.lg))
                 HorizontalDivider()
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(AxSpacing.md)) {
-                    listOf("전체", "시리즈", "프로젝트").forEach { name ->
+                    // msalt.net publishes series only; it has no projects, so there is no project tab.
+                    listOf("전체", "시리즈").forEach { name ->
                         AxSectionTab(collectionType == name, { onCollection(name, null) }, name, Modifier.testTag("collection_$name"))
                     }
                 }

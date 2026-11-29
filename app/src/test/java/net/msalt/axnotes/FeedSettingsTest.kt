@@ -22,7 +22,7 @@ class FeedSettingsTest {
     @Test fun freshInternalInstallUsesLiveFeed() = withGraph { graph ->
         assertFalse(graph.sampleMode)
         assertFalse(graph.content().sample)
-        assertEquals("https://ax.msalt.net/app/v1/manifest.json", graph.content().manifestUrl)
+        assertEquals("https://msalt.net/app/v1/manifest.json", graph.content().manifestUrl)
     }
     @Test fun previousInternalSamplePreferenceMigratesWithoutChangingOtherSettings() {
         settings.edit().putBoolean("sample", true).putString("unrelated", "keep").commit()

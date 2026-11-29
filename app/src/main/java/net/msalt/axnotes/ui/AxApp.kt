@@ -253,15 +253,15 @@ fun AxApp(target: MutableStateFlow<String?>, vm: AxViewModel = viewModel()) {
                         item { AxSettingsSection("앱 정보") {
                             Text("버전 ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium)
                             Text("악소리 나는 AX 경험담. AI와 Agent가 실제 일에 들어올 때 생기는 변화와 질문을 기록합니다.", style = MaterialTheme.typography.bodyMedium)
-                            AxOutlinedButton(onClick = { openExternal(context, feed?.aboutUrl ?: "https://ax.msalt.net/about/") { vm.message.value = it } }) { Text("채널 소개") }
-                            AxTextButton(onClick = { openExternal(context, "https://ax.msalt.net/app-privacy/") { vm.message.value = it } }) { Text("개인정보처리방침") }
+                            AxOutlinedButton(onClick = { openExternal(context, feed?.aboutUrl ?: "https://msalt.net/about/") { vm.message.value = it } }) { Text("채널 소개") }
+                            AxTextButton(onClick = { openExternal(context, "https://msalt.net/app-privacy/") { vm.message.value = it } }) { Text("개인정보처리방침") }
                             feed?.let { f -> val channels = org.json.JSONArray(f.channelsJson); for(i in 0 until channels.length()) {
                                 val channel = channels.getJSONObject(i)
                                 AxTextButton(onClick = { openExternal(context, channel.getString("url")) { vm.message.value = it } }) { Text(channel.getString("label")) }
                             } }
                         } }
                         item { AxSettingsSection("콘텐츠") {
-                            Text("ax.msalt.net의 공개 글을 가져옵니다", style = MaterialTheme.typography.bodyMedium)
+                            Text("msalt.net의 AX Notes 글을 가져옵니다", style = MaterialTheme.typography.bodyMedium)
                             Text("마지막 갱신: ${feed?.fetchedAt?.let(::formatTime) ?: "아직 없음"}", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                             AxOutlinedButton(onClick = { showOfflineInfo = true }) { Text("오프라인 읽기 안내") }
                         } }

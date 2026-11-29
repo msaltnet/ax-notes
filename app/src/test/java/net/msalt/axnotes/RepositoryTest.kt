@@ -42,6 +42,26 @@ class RepositoryTest {
         files[article.detailUrl] = body(a,"wrong revision"); assertEquals(1, repository.refresh()); assertEquals(a,cache.dao().article("hello")!!.cachedRevision)
         files[article.detailUrl] = body(b,"새 본문"); assertEquals(0,repository.refresh()); assertEquals(b,cache.dao().article("hello")!!.cachedRevision)
     }
+    @Test fun movingFeedToMsaltNetKeepsCacheAndPersonalDataForSameNote(): Unit = runBlocking {
+        repository.refresh(); personal.toggleBookmark("hello")
+        val moved = "https://msalt.net/app/v1/manifest.json"
+        val movedManifest = manifest(b).replace("https://ax.msalt.net/notes/hello/", "https://msalt.net/article/hello/").replace("https://ax.msalt.net/", "https://msalt.net/")
+        val movedSource = object : FeedSource { override suspend fun get(url: String, limit: Int) = files[url] ?: error("offline") }
+        val movedRepository = ContentRepository(cache, movedSource, moved, false)
+        files[moved] = movedManifest
+        // New body is not reachable yet: the old cached body stays readable.
+        assertEquals(1, movedRepository.refresh())
+        cache.dao().article("hello")!!.let {
+            assertEquals("https://msalt.net/article/hello/", it.canonicalUrl)
+            assertEquals("https://msalt.net/app/v1/notes/hello/$b.json", it.detailUrl)
+            assertEquals(a, it.cachedRevision); assertTrue(it.bodyText!!.contains("오프라인"))
+        }
+        files["https://msalt.net/app/v1/notes/hello/$b.json"] = body(b, "msalt.net 본문")
+        assertEquals(0, movedRepository.refresh())
+        assertEquals(b, cache.dao().article("hello")!!.cachedRevision)
+        assertNotNull(personal.dao.bookmark("hello"))
+        assertEquals("https://msalt.net/article/hello/", personal.snapshot("hello").second)
+    }
     @Test fun malformedManifestNeverDeletesOrMarksUnavailable(): Unit = runBlocking {
         repository.refresh(); files[url] = "not-json"
         try { repository.refresh(); fail() } catch (_: Exception) { }

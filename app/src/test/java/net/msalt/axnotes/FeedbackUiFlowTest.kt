@@ -381,23 +381,13 @@ class FeedbackUiFlowTest {
     }
 
     @Test
-    fun projectGroupsApplyTheirOwnOrderAndPreserveSelectionAfterArticleReturn() {
+    fun notesOfferOnlyAllAndSeriesTabsEvenWhenProjectMetadataExists() {
         seedCollections()
-        compose.onNodeWithTag("collection_프로젝트").performClick().assertIsSelected()
-        compose.onNode(hasText(projectTitle) and hasText("글 2개")).assertExists()
-        compose.onNode(hasText("문서 도구") and hasText("글 1개")).assertExists()
-        compose.onNodeWithText(projectTitle).performClick()
-        assertArticleOrder(projectFirstTitle, projectSecondTitle)
-        compose.onNodeWithText(unrelatedTitle).assertDoesNotExist()
-        openArticle(projectFirstTitle)
-        pressSystemBack()
-        scrollNotesToTop()
-        compose.onNodeWithTag("collection_프로젝트").assertIsSelected()
-        compose.onNodeWithText(projectTitle).assertExists()
-        compose.onNodeWithText("프로젝트 목록").performClick()
-        compose.onNode(hasText(projectTitle) and hasText("글 2개")).assertExists()
-        pressSystemBack()
         compose.onNodeWithTag("collection_전체").assertIsSelected()
+        compose.onNodeWithTag("collection_시리즈").assertExists()
+        compose.onNodeWithTag("collection_프로젝트").assertDoesNotExist()
+        // Project-tagged notes from an older feed remain readable in the full list.
+        openArticle(projectFirstTitle)
     }
 
     @Test
@@ -406,7 +396,7 @@ class FeedbackUiFlowTest {
         // Native font metrics keep the Korean label wider than Material's minimum
         // button width, so this measures content padding rather than empty-space centering.
         seedCollections()
-        for ((type, title) in listOf("시리즈" to seriesTitle, "프로젝트" to projectTitle)) {
+        for ((type, title) in listOf("시리즈" to seriesTitle)) {
             compose.onNodeWithTag("collection_$type").performClick()
             compose.onNodeWithText(title).performClick()
             compose.onNodeWithTag("notes_list").performScrollToNode(hasTestTag("collection_back"))
