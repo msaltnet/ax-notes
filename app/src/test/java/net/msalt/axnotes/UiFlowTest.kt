@@ -62,7 +62,7 @@ class UiFlowTest {
         compose.runOnIdle {
             val intent = org.robolectric.Shadows.shadowOf(compose.activity).nextStartedActivity
             org.junit.Assert.assertEquals(android.content.Intent.ACTION_VIEW, intent.action)
-            org.junit.Assert.assertEquals("https://ax.msalt.net/app-privacy/", intent.dataString)
+            org.junit.Assert.assertEquals("https://msalt.net/app-privacy/", intent.dataString)
         }
     }
     @Test fun dirtyMemoBackCanContinueOrDiscard() {

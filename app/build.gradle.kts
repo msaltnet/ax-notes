@@ -26,7 +26,7 @@ android {
         versionCode = 4
         versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "MANIFEST_URL", "\"https://ax.msalt.net/app/v1/manifest.json\"")
+        buildConfigField("String", "MANIFEST_URL", "\"https://msalt.net/app/v1/manifest.json\"")
     }
     signingConfigs {
         create("release") {

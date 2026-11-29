@@ -142,7 +142,7 @@ internal val AxDarkNavigationColors = AxNavigationColors(
 )
 internal val LocalAxNavigationColors = staticCompositionLocalOf { AxLightNavigationColors }
 
-/** Unmodified OFL assets match ax.msalt.net and remain available offline. */
+/** Unmodified OFL assets remain available offline. */
 internal val AxEditorialFont = FontFamily(Font(R.font.noto_serif_kr_semibold, FontWeight.SemiBold))
 internal val AxUiFont = FontFamily(
     Font(R.font.ibm_plex_sans_kr_regular, FontWeight.Normal),
